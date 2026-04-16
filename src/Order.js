@@ -10,23 +10,58 @@ export function clearInput(){
 
 function welcoming() {
   let aReturn = [];
-  currentState = reserving;
-  aReturn.push("Welcome to Rich's Acton Rapid Test.");
-  aReturn.push("Would you like to reserve a rapid test kit?");
+  currentState = choosingService;
+  aReturn.push("Welcome to Glow Studio ✨");
+  aReturn.push("Would you like a buzz cut or a regular cut?");
   return aReturn;
 }
 
-function reserving(sInput) {
+function choosingService(sInput) {
   let aReturn = [];
-  currentState = welcoming
-  if (sInput.toLowerCase().startsWith('y')) {
-    aReturn.push(`Your rapid test is reserved`);
-    let d = new Date();
-    d.setMinutes(d.getMinutes() + 120);
-    aReturn.push(`Please pick it up at 123 Tidy St., Acton before ${d.toTimeString()}`);
+  sInput = sInput.toLowerCase();
+
+  if (sInput.includes("buzz")) {
+    currentState = choosingBuzz;
+    aReturn.push("Great choice ✂️");
+    aReturn.push("Would you like a 1 blade or 2 blade?");
+  } else if (sInput.includes("regular")) {
+    currentState = choosingRegular;
+    aReturn.push("Nice 👍");
+    aReturn.push("Do you want short or medium length?");
   } else {
-    aReturn.push("Thanks for trying our reservation system");
-    aReturn.push("Maybe next time");
+    aReturn.push("Please choose buzz cut or regular cut.");
   }
+
+  return aReturn;
+}
+
+function choosingBuzz(sInput) {
+  let aReturn = [];
+  currentState = upsell;
+  aReturn.push(`Buzz cut with ${sInput} selected.`);
+  aReturn.push("Would you like to add shampoo 🧴?");
+  return aReturn;
+}
+
+function choosingRegular(sInput) {
+  let aReturn = [];
+  currentState = upsell;
+  aReturn.push(`Regular cut (${sInput}) selected.`);
+  aReturn.push("Would you like to add shampoo 🧴?");
+  return aReturn;
+}
+
+function upsell(sInput) {
+  let aReturn = [];
+  currentState = welcoming;
+
+  if (sInput.toLowerCase().startsWith('y')) {
+    aReturn.push("Shampoo added 🧴");
+    aReturn.push("Your appointment is booked!");
+  } else {
+    aReturn.push("No problem!");
+    aReturn.push("Your appointment is booked!");
+  }
+
   return aReturn;
 }
